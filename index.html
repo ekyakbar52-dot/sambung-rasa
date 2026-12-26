@@ -1,0 +1,1414 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sambung Rasa — Madrasah Diniyah "Baitur Rohim"</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            parchment: '#FAF6EE',
+            parchmentDark: '#F1E9D8',
+            emeraldDeep: '#164232',
+            emeraldMid: '#215B45',
+            goldAccent: '#B68B3C',
+            goldSoft: '#E7D6B3',
+            inkDark: '#1E2421',
+            inkMuted: '#5C6660'
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            serif: ['"Cormorant Garamond"', 'serif'],
+            arabic: ['"Amiri"', 'serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #FAF6EE;
+      color: #1E2421;
+      background-image:
+        radial-gradient(circle at 15% 10%, rgba(182, 139, 60, 0.08) 0%, transparent 35%),
+        radial-gradient(circle at 85% 90%, rgba(22, 66, 50, 0.07) 0%, transparent 40%);
+    }
+    .islamic-border {
+      border: 1px solid rgba(182, 139, 60, 0.35);
+      box-shadow: 0 10px 30px -12px rgba(22, 66, 50, 0.12);
+    }
+    .header-pattern {
+      background-color: #164232;
+      background-image: radial-gradient(rgba(231, 214, 179, 0.12) 1px, transparent 1px);
+      background-size: 16px 16px;
+    }
+    .arabic-text {
+      font-family: 'Amiri', serif;
+      direction: rtl;
+      unicode-bidi: isolate;
+    }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #F1E9D8; }
+    ::-webkit-scrollbar-thumb { background: #B68B3C; border-radius: 999px; }
+  </style>
+</head>
+<body class="min-h-screen font-sans antialiased selection:bg-goldSoft selection:text-emeraldDeep">
+
+  <!-- HEADER UTAMA -->
+  <header class="header-pattern text-parchment border-b-4 border-goldAccent">
+    <div class="max-w-5xl mx-auto px-4 py-6 sm:py-8">
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div class="flex items-center gap-4 text-center sm:text-left flex-col sm:flex-row">
+          <!-- Logo Lembaga -->
+          <div id="logoContainer" class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-parchment/95 p-1.5 shadow-lg border-2 border-goldAccent flex items-center justify-center shrink-0 overflow-hidden">
+            <img id="schoolLogoImg" src="" alt="Logo Madrasah" class="w-full h-full object-contain hidden" />
+            <svg id="defaultLogoSvg" viewBox="0 0 100 100" class="w-12 h-12 text-emeraldDeep" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="22" y="22" width="56" height="56" rx="4" stroke="#164232" stroke-width="4" fill="#FAF6EE"/>
+              <rect x="22" y="22" width="56" height="56" rx="4" transform="rotate(45 50 50)" stroke="#B68B3C" stroke-width="3.5" fill="none"/>
+              <circle cx="50" cy="50" r="16" fill="#164232"/>
+              <path d="M50 39L52.8 46.5H60.8L54.4 51.2L56.8 58.8L50 54.1L43.2 58.8L45.6 51.2L39.2 46.5H47.2L50 39Z" fill="#E7D6B3"/>
+            </svg>
+          </div>
+          <div>
+            <p class="font-arabic text-goldSoft text-lg sm:text-xl leading-none mb-1">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ</p>
+            <h1 class="font-serif text-3xl sm:text-4xl font-bold tracking-tight text-white">Sambung Rasa</h1>
+            <p id="institutionDisplay" class="text-sm sm:text-base font-medium text-goldSoft mt-0.5">Madrasah Diniyah "Baitur Rohim" • Canggu, Jetis, Mojokerto</p>
+            <p class="text-xs text-parchment/80 mt-1">Jembatan kebersamaan antara Wali Murid &amp; Ustadz dalam mendampingi mengaji santri</p>
+          </div>
+        </div>
+
+        <!-- Status Mode & Tombol Akses -->
+        <div class="flex flex-wrap items-center justify-center sm:justify-end gap-2">
+          <span id="modeBadge" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-parchment/15 text-goldSoft border border-goldAccent/40">
+            <span class="w-2 h-2 rounded-full bg-amber-300"></span>
+            Mode Wali Murid
+          </span>
+          <button id="btnToggleTeacher" onclick="handleTeacherAuth()" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-goldAccent text-emeraldDeep hover:bg-amber-400 transition shadow-sm cursor-pointer">
+            Masuk Mode Ustadz
+          </button>
+          <button id="btnSettings" onclick="openSettingsModal()" class="hidden px-3 py-2 rounded-xl text-xs font-semibold bg-parchment/15 text-white hover:bg-parchment/25 border border-parchment/25 transition cursor-pointer" title="Pengaturan Lembaga & PIN">
+            ⚙️ Pengaturan
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- KONTEN UTAMA -->
+  <main class="max-w-5xl mx-auto px-4 py-6 sm:py-8 space-y-6">
+
+    <!-- BANNER SAMBUTAN WALI MURID (Hanya muncul di Mode Wali Murid) -->
+    <section id="parentWelcomeBanner" class="bg-white/90 islamic-border rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+      <div class="space-y-1">
+        <div class="inline-flex items-center gap-2 text-xs font-semibold text-emeraldDeep bg-emeraldDeep/10 px-2.5 py-1 rounded-full">
+          <span>🤝 Ruang Pantau Wali Murid</span>
+        </div>
+        <h2 class="text-base sm:text-lg font-bold text-emeraldDeep">Assalamu’alaikum Warahmatullahi Wabarakatuh</h2>
+        <p class="text-xs sm:text-sm text-inkMuted leading-relaxed">
+          Halaman ini menyajikan catatan perkembangan hafalan, bacaan binnadhor, serta kajian kitab ananda. Bapak/Ibu dapat menyimak capaian ananda dan membubuhkan <strong>Paraf Wali Murid</strong> pada setiap pertemuan.
+        </p>
+      </div>
+      <div id="parentConfirmBox" class="shrink-0 w-full sm:w-auto">
+        <button onclick="sendParentParafToTeacher()" class="w-full sm:w-auto px-4 py-2.5 rounded-xl bg-emeraldDeep text-white text-xs font-semibold hover:bg-emeraldMid transition shadow-sm flex items-center justify-center gap-2 cursor-pointer">
+          <span>✍️ Kirim Kabar Paraf ke Ustadz</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- KARTU IDENTITAS SANTRI & FILTER PERIODE -->
+    <section class="bg-white islamic-border rounded-2xl p-5 sm:p-6">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-end">
+        <!-- Pilih / Info Santri -->
+        <div class="md:col-span-5">
+          <label class="block text-xs font-semibold uppercase tracking-wider text-inkMuted mb-1.5">Nama Santri</label>
+          <div id="teacherStudentSelectWrap" class="hidden flex gap-2">
+            <select id="studentSelect" onchange="onSelectStudent()" class="w-full rounded-xl border border-goldAccent/50 bg-parchment/60 px-3.5 py-2.5 text-sm font-semibold text-emeraldDeep focus:outline-none focus:ring-2 focus:ring-emeraldDeep"></select>
+            <button onclick="openStudentModal()" class="px-3.5 py-2.5 rounded-xl bg-emeraldDeep text-white text-xs font-semibold hover:bg-emeraldMid transition shrink-0 cursor-pointer" title="Tambah atau Kelola Santri">
+              + Santri
+            </button>
+          </div>
+          <div id="parentStudentNameWrap" class="rounded-xl border border-goldAccent/40 bg-parchment/60 px-4 py-2.5">
+            <p id="parentStudentNameText" class="text-base font-bold text-emeraldDeep">—</p>
+            <p id="parentStudentProgramText" class="text-xs text-inkMuted mt-0.5">Program: —</p>
+          </div>
+        </div>
+
+        <!-- Pilih Bulan -->
+        <div class="md:col-span-3">
+          <label for="monthFilter" class="block text-xs font-semibold uppercase tracking-wider text-inkMuted mb-1.5">Periode Bulan</label>
+          <input type="month" id="monthFilter" onchange="renderAll()" class="w-full rounded-xl border border-goldAccent/50 bg-parchment/60 px-3.5 py-2.5 text-sm font-semibold text-emeraldDeep focus:outline-none focus:ring-2 focus:ring-emeraldDeep" />
+        </div>
+
+        <!-- Ustadz Pembimbing & Aksi Guru -->
+        <div class="md:col-span-4 flex flex-col sm:flex-row md:flex-col lg:flex-row gap-2 justify-end">
+          <div class="flex-1 rounded-xl bg-parchmentDark/60 px-3.5 py-2 border border-goldAccent/25">
+            <p class="text-[11px] text-inkMuted">Ustadz / Pembimbing</p>
+            <p id="teacherNameDisplay" class="text-xs font-bold text-emeraldDeep truncate">Ustadz Eky Akbar</p>
+          </div>
+          <!-- Tombol Khusus Mode Guru -->
+          <button id="btnShareParentLink" onclick="shareParentLink()" class="hidden px-4 py-2.5 rounded-xl bg-emeraldDeep text-white text-xs font-semibold hover:bg-emeraldMid transition shadow-sm flex items-center justify-center gap-1.5 shrink-0 cursor-pointer">
+            <span>📲 Kirim Link ke Ortu</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Info Program Santri & Ringkasan Bulanan -->
+      <div class="mt-6 pt-5 border-t border-goldAccent/25 grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+        <div class="rounded-xl bg-emeraldDeep text-white p-4 relative overflow-hidden">
+          <p class="text-xs text-goldSoft font-medium">Total Tambahan Bulan Ini</p>
+          <div class="flex items-baseline gap-2 mt-1">
+            <span id="recapTotalAyat" class="text-2xl sm:text-3xl font-bold font-serif">0</span>
+            <span class="text-xs text-goldSoft font-semibold">Ayat (Qur'an)</span>
+          </div>
+          <p class="text-[11px] text-parchment/75 mt-1">Akumulasi ayat tambahan Tahfidz &amp; Binnadhor Qur'an</p>
+        </div>
+
+        <div class="rounded-xl bg-parchmentDark/80 border border-goldAccent/35 p-4">
+          <p class="text-xs text-inkMuted font-medium">Binnadhor Jilid &amp; Ngaji Kitab</p>
+          <div class="flex items-baseline gap-2 mt-1">
+            <span id="recapJilidKitab" class="text-2xl sm:text-3xl font-bold font-serif text-emeraldDeep">0</span>
+            <span class="text-xs text-emeraldMid font-semibold">Pertemuan</span>
+          </div>
+          <p id="recapJilidKitabDetail" class="text-[11px] text-inkMuted mt-1">0 Jilid • 0 Ngaji Kitab</p>
+        </div>
+
+        <div class="rounded-xl bg-parchmentDark/80 border border-goldAccent/35 p-4">
+          <p class="text-xs text-inkMuted font-medium">Keaktifan Mengaji</p>
+          <div class="flex items-baseline gap-2 mt-1">
+            <span id="recapActiveDays" class="text-2xl sm:text-3xl font-bold font-serif text-emeraldDeep">0</span>
+            <span class="text-xs text-emeraldMid font-semibold">Hari</span>
+          </div>
+          <p class="text-[11px] text-inkMuted mt-1">Jumlah kehadiran mengaji pada bulan terpilih</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FORM INPUT CATATAN MENGAJI (KHUSUS MODE USTADZ) -->
+    <section id="teacherEntrySection" class="hidden bg-white islamic-border rounded-2xl p-5 sm:p-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-goldAccent/25">
+        <div>
+          <h2 class="font-serif text-2xl font-bold text-emeraldDeep">Catat Perkembangan Mengaji</h2>
+          <p class="text-xs text-inkMuted">Pilih jenis kegiatan hari ini agar wali murid mengetahui hafalan, binnadhor, atau materi kitab yang dipelajari.</p>
+        </div>
+        <button type="button" onclick="resetEntryForm()" class="self-start sm:self-auto text-xs font-semibold text-inkMuted hover:text-emeraldDeep underline cursor-pointer">
+          Reset Formulir
+        </button>
+      </div>
+
+      <form id="entryForm" onsubmit="saveEntry(event)" class="mt-4 space-y-4">
+        <input type="hidden" id="editEntryId" value="" />
+
+        <!-- Baris 1: Tanggal & Jenis Mengaji -->
+        <div class="grid grid-cols-1 sm:grid-cols-12 gap-4">
+          <div class="sm:col-span-4">
+            <label for="entryDate" class="block text-xs font-semibold text-emeraldDeep mb-1">Tanggal Mengaji</label>
+            <input type="date" id="entryDate" required class="w-full rounded-xl border border-goldAccent/50 bg-parchment/50 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-emeraldDeep" />
+          </div>
+
+          <div class="sm:col-span-8">
+            <label class="block text-xs font-semibold text-emeraldDeep mb-1">Jenis Mengaji Hari Ini</label>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2" id="categorySelector">
+              <button type="button" data-cat="tahfidz" onclick="setEntryCategory('tahfidz')" class="cat-btn px-3 py-2 rounded-xl border text-xs font-semibold transition text-center cursor-pointer">
+                📖 Tahfidz Qur'an
+              </button>
+              <button type="button" data-cat="binnadhor_quran" onclick="setEntryCategory('binnadhor_quran')" class="cat-btn px-3 py-2 rounded-xl border text-xs font-semibold transition text-center cursor-pointer">
+                🕌 Binnadhor Qur'an
+              </button>
+              <button type="button" data-cat="binnadhor_jilid" onclick="setEntryCategory('binnadhor_jilid')" class="cat-btn px-3 py-2 rounded-xl border text-xs font-semibold transition text-center cursor-pointer">
+                📘 Binnadhor Jilid
+              </button>
+              <button type="button" data-cat="kitab" onclick="setEntryCategory('kitab')" class="cat-btn px-3 py-2 rounded-xl border text-xs font-semibold transition text-center cursor-pointer">
+                📜 Ngaji Kitab
+              </button>
+            </div>
+            <input type="hidden" id="entryCategory" value="tahfidz" />
+          </div>
+        </div>
+
+        <!-- PANEL 1: TAHFIDZ & BINNADHOR QUR'AN -->
+        <div id="fieldsQuran" class="space-y-4 bg-parchment/60 p-4 rounded-xl border border-goldAccent/30">
+          <div class="flex items-center justify-between">
+            <span id="quranModeHint" class="text-xs font-bold text-emeraldDeep">Hafalan Tambahan &amp; Muroja'ah Al-Qur'an</span>
+            <span class="text-[11px] text-inkMuted">Isi surat/ayat atau pilih dari daftar bantu</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <!-- Kolom Tambahan -->
+            <div class="space-y-2.5 bg-white p-3.5 rounded-xl border border-goldAccent/25">
+              <p id="lblQuranTambahan" class="text-xs font-bold text-emeraldDeep">1. Tambahan (Hafalan Baru)</p>
+              <div class="grid grid-cols-12 gap-2">
+                <div class="col-span-7">
+                  <select id="helperSurahTambahan" onchange="applySurahHelper('tambahan')" class="w-full rounded-lg border border-gray-200 bg-parchment/40 px-2.5 py-2 text-xs text-inkDark">
+                    <option value="">— Pilih Surat (Bantu) —</option>
+                  </select>
+                </div>
+                <div class="col-span-5">
+                  <input type="text" id="helperAyatTambahan" oninput="applySurahHelper('tambahan')" placeholder="Ayat (1-5)" class="w-full rounded-lg border border-gray-200 bg-parchment/40 px-2.5 py-2 text-xs" />
+                </div>
+              </div>
+              <input type="text" id="inputQuranTambahan" placeholder="Contoh: النبأ 1-10 atau An-Naba' 1-10" class="w-full rounded-lg border border-goldAccent/50 px-3 py-2 text-sm font-medium" />
+              <div class="grid grid-cols-2 gap-2">
+                <div>
+                  <label class="block text-[11px] text-inkMuted mb-0.5">Jumlah Ayat Tambahan</label>
+                  <input type="number" id="inputQuranAyatCount" min="0" value="0" placeholder="0" class="w-full rounded-lg border border-goldAccent/50 px-3 py-1.5 text-sm font-semibold text-emeraldDeep" />
+                </div>
+                <div>
+                  <label class="block text-[11px] text-inkMuted mb-0.5">Nilai Tambahan</label>
+                  <select id="inputQuranNilaiTambahan" class="w-full rounded-lg border border-goldAccent/50 px-2.5 py-1.5 text-sm font-semibold">
+                    <option value="L">L (Lancar)</option>
+                    <option value="CL">CL (Cukup Lancar)</option>
+                    <option value="KL">KL (Kurang Lancar)</option>
+                    <option value="-">— (Kosong)</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <!-- Kolom Muroja'ah -->
+            <div class="space-y-2.5 bg-white p-3.5 rounded-xl border border-goldAccent/25">
+              <p id="lblQuranMurojaah" class="text-xs font-bold text-emeraldDeep">2. Muroja'ah (Mengulang)</p>
+              <div class="grid grid-cols-12 gap-2">
+                <div class="col-span-7">
+                  <select id="helperSurahMurojaah" onchange="applySurahHelper('murojaah')" class="w-full rounded-lg border border-gray-200 bg-parchment/40 px-2.5 py-2 text-xs text-inkDark">
+                    <option value="">— Pilih Surat (Bantu) —</option>
+                  </select>
+                </div>
+                <div class="col-span-5">
+                  <input type="text" id="helperAyatMurojaah" oninput="applySurahHelper('murojaah')" placeholder="Ayat (1-20)" class="w-full rounded-lg border border-gray-200 bg-parchment/40 px-2.5 py-2 text-xs" />
+                </div>
+              </div>
+              <input type="text" id="inputQuranMurojaah" placeholder="Contoh: النازعات 1-15 atau An-Nazi'at 1-15" class="w-full rounded-lg border border-goldAccent/50 px-3 py-2 text-sm font-medium" />
+              <div>
+                <label class="block text-[11px] text-inkMuted mb-0.5">Nilai Muroja'ah</label>
+                <select id="inputQuranNilaiMurojaah" class="w-full rounded-lg border border-goldAccent/50 px-2.5 py-1.5 text-sm font-semibold">
+                  <option value="L">L (Lancar)</option>
+                  <option value="CL">CL (Cukup Lancar)</option>
+                  <option value="KL">KL (Kurang Lancar)</option>
+                  <option value="-">— (Kosong)</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PANEL 2: BINNADHOR JILID (Jilid/Halaman + Hafalan pengganti surat/ayat) -->
+        <div id="fieldsJilid" class="hidden space-y-4 bg-parchment/60 p-4 rounded-xl border border-goldAccent/30">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-emeraldDeep">Binnadhor Jilid &amp; Materi Hafalan</span>
+            <span class="text-[11px] text-inkMuted">Surat &amp; ayat diganti bacaan Jilid/Halaman dan Hafalan</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <!-- Bacaan Jilid -->
+            <div class="space-y-2.5 bg-white p-3.5 rounded-xl border border-goldAccent/25">
+              <p class="text-xs font-bold text-emeraldDeep">1. Bacaan Jilid (Tambahan)</p>
+              <div class="grid grid-cols-2 gap-2">
+                <div>
+                  <label class="block text-[11px] text-inkMuted mb-0.5">Tingkat Jilid</label>
+                  <input type="text" id="inputJilidLevel" placeholder="Misal: Jilid 3" class="w-full rounded-lg border border-goldAccent/50 px-3 py-2 text-sm" />
+                </div>
+                <div>
+                  <label class="block text-[11px] text-inkMuted mb-0.5">Halaman</label>
+                  <input type="text" id="inputJilidHalaman" placeholder="Misal: Hal. 12-14" class="w-full rounded-lg border border-goldAccent/50 px-3 py-2 text-sm" />
+                </div>
+              </div>
+              <div>
+                <label class="block text-[11px] text-inkMuted mb-0.5">Nilai Bacaan Jilid</label>
+                <select id="inputJilidNilaiBacaan" class="w-full rounded-lg border border-goldAccent/50 px-2.5 py-1.5 text-sm font-semibold">
+                  <option value="L">L (Lancar)</option>
+                  <option value="CL">CL (Cukup Lancar)</option>
+                  <option value="KL">KL (Kurang Lancar)</option>
+                  <option value="-">— (Kosong)</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Hafalan Pendamping -->
+            <div class="space-y-2.5 bg-white p-3.5 rounded-xl border border-goldAccent/25">
+              <p class="text-xs font-bold text-emeraldDeep">2. Hafalan (Surat Pendek / Doa / Bacaan Shalat)</p>
+              <div>
+                <label class="block text-[11px] text-inkMuted mb-0.5">Materi Hafalan</label>
+                <input type="text" id="inputJilidHafalan" placeholder="Misal: Doa Sebelum Tidur / QS. Al-Kautsar" class="w-full rounded-lg border border-goldAccent/50 px-3 py-2 text-sm" />
+              </div>
+              <div>
+                <label class="block text-[11px] text-inkMuted mb-0.5">Nilai Hafalan</label>
+                <select id="inputJilidNilaiHafalan" class="w-full rounded-lg border border-goldAccent/50 px-2.5 py-1.5 text-sm font-semibold">
+                  <option value="L">L (Lancar)</option>
+                  <option value="CL">CL (Cukup Lancar)</option>
+                  <option value="KL">KL (Kurang Lancar)</option>
+                  <option value="-">— (Kosong)</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PANEL 3: NGAJI KITAB / JURNAL MATERI -->
+        <div id="fieldsKitab" class="hidden space-y-4 bg-parchment/60 p-4 rounded-xl border border-goldAccent/30">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-emeraldDeep">Jurnal Ngaji Kitab &amp; Pembahasan Materi</span>
+            <span class="text-[11px] text-inkMuted">Agar wali murid mengetahui kitab dan bab yang dikaji ananda</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-4 bg-white p-3.5 rounded-xl border border-goldAccent/25">
+            <div class="md:col-span-5">
+              <label class="block text-xs font-semibold text-emeraldDeep mb-1">Judul Kitab</label>
+              <input type="text" id="inputKitabJudul" list="kitabSuggestions" placeholder="Contoh: Safinatun Najah / Aqidatul Awam" class="w-full rounded-lg border border-goldAccent/50 px-3 py-2 text-sm font-medium" />
+              <datalist id="kitabSuggestions">
+                <option value="Safinatun Najah"></option>
+                <option value="Aqidatul Awam"></option>
+                <option value="Fasholatan"></option>
+                <option value="Ta'lim Muta'allim"></option>
+                <option value="Al-Jurumiyah"></option>
+                <option value="Washoya Al-Aba' lil Abna'"></option>
+                <option value="Akhlaq lil Banin / Banat"></option>
+                <option value=" Mabadi' Fiqhiyyah"></option>
+              </datalist>
+            </div>
+            <div class="md:col-span-5">
+              <label class="block text-xs font-semibold text-emeraldDeep mb-1">Materi / Bab yang Dibahas</label>
+              <input type="text" id="inputKitabMateri" placeholder="Contoh: Bab Rukun Wudhu & Niat" class="w-full rounded-lg border border-goldAccent/50 px-3 py-2 text-sm" />
+            </div>
+            <div class="md:col-span-2">
+              <label class="block text-xs font-semibold text-emeraldDeep mb-1">Capaian</label>
+              <select id="inputKitabNilai" class="w-full rounded-lg border border-goldAccent/50 px-2.5 py-2 text-sm font-semibold">
+                <option value="L">L (Paham)</option>
+                <option value="CL">CL (Cukup)</option>
+                <option value="KL">KL (Bimbingan)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Catatan Singkat Ustadz (Opsional) -->
+        <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-end">
+          <div class="sm:col-span-9">
+            <label for="entryNote" class="block text-xs font-semibold text-emeraldDeep mb-1">Catatan Pendampingan Ustadz (Opsional)</label>
+            <input type="text" id="entryNote" placeholder="Contoh: Makhraj huruf sudah bagus, lanjutkan muroja'ah di rumah" class="w-full rounded-xl border border-goldAccent/50 bg-parchment/40 px-3.5 py-2.5 text-sm" />
+          </div>
+          <div class="sm:col-span-3">
+            <button type="submit" id="btnSubmitEntry" class="w-full py-2.5 px-4 rounded-xl bg-emeraldDeep text-white text-sm font-bold hover:bg-emeraldMid transition shadow-md cursor-pointer">
+              Simpan Catatan
+            </button>
+          </div>
+        </div>
+      </form>
+    </section>
+
+    <!-- TABEL JURNAL & DATA MENGAJI SANTRI -->
+    <section class="bg-white islamic-border rounded-2xl overflow-hidden">
+      <div class="p-5 sm:p-6 border-b border-goldAccent/25 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h2 class="font-serif text-2xl font-bold text-emeraldDeep">Buku Kendali &amp; Jurnal Mengaji</h2>
+          <p class="text-xs text-inkMuted mt-0.5">Keterangan Nilai: <strong class="text-emeraldDeep">L</strong> = Lancar / Paham • <strong class="text-amber-700">CL</strong> = Cukup Lancar • <strong class="text-rose-700">KL</strong> = Perlu Bimbingan</p>
+        </div>
+        <!-- Tombol Salin Rekap WA (HANYA tampil di Mode Ustadz, TIDAK tampil di Mode Wali Murid) -->
+        <button id="btnCopyWaRecap" onclick="copyWhatsappRecap()" class="hidden px-4 py-2 rounded-xl border border-emeraldDeep text-emeraldDeep hover:bg-emeraldDeep hover:text-white text-xs font-semibold transition cursor-pointer self-start sm:self-auto">
+          📋 Salin Rekap untuk Ustadz
+        </button>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="bg-emeraldDeep text-parchment text-xs uppercase tracking-wider">
+              <th rowspan="2" class="py-3 px-3.5 border-r border-parchment/15 whitespace-nowrap">Tgl</th>
+              <th rowspan="2" class="py-3 px-3.5 border-r border-parchment/15">Tambahan / Kitab / Jilid</th>
+              <th rowspan="2" class="py-3 px-2.5 border-r border-parchment/15 text-center">Nilai</th>
+              <th rowspan="2" class="py-3 px-3.5 border-r border-parchment/15">Muroja'ah / Hafalan / Pembahasan</th>
+              <th rowspan="2" class="py-3 px-2.5 border-r border-parchment/15 text-center">Nilai</th>
+              <th colspan="2" class="py-2 px-3 text-center border-b border-parchment/15">Paraf</th>
+              <th id="thTeacherActions" rowspan="2" class="hidden py-3 px-3 text-center border-l border-parchment/15">Aksi</th>
+            </tr>
+            <tr class="bg-emeraldMid text-goldSoft text-[11px] uppercase tracking-wider">
+              <th class="py-1.5 px-2.5 text-center border-r border-parchment/15">Ustadz</th>
+              <th class="py-1.5 px-2.5 text-center">Wali Murid</th>
+            </tr>
+          </thead>
+          <tbody id="journalTableBody" class="divide-y divide-goldAccent/20 text-sm">
+            <!-- Baris diisi lewat JavaScript -->
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Empty State -->
+      <div id="emptyTableState" class="hidden py-12 px-4 text-center">
+        <p class="font-serif text-xl text-emeraldDeep font-bold">Belum ada catatan mengaji pada bulan ini</p>
+        <p class="text-xs text-inkMuted mt-1">Pilih periode bulan lain atau tambahkan catatan baru melalui Mode Ustadz.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="max-w-5xl mx-auto px-4 py-6 text-center text-xs text-inkMuted">
+    <p class="font-semibold text-emeraldDeep">Sambung Rasa — Madrasah Diniyah "Baitur Rohim"</p>
+    <p class="mt-0.5">Canggu, Jetis, Mojokerto • Mendampingi Langkah Santri Mencintai Al-Qur'an &amp; Ilmu Agama</p>
+  </footer>
+
+  <!-- MODAL LOGIN USTADZ -->
+  <div id="authModal" class="fixed inset-0 bg-black/50 backdrop-blur-xs hidden items-center justify-center p-4 z-50">
+    <div class="bg-white islamic-border rounded-2xl max-w-sm w-full p-6 space-y-4">
+      <div class="text-center">
+        <h3 class="font-serif text-2xl font-bold text-emeraldDeep">Masuk Mode Ustadz</h3>
+        <p class="text-xs text-inkMuted mt-1">Masukkan PIN pengajar untuk mengelola data santri &amp; mencatat mengaji (PIN awal: <strong>1234</strong>)</p>
+      </div>
+      <div>
+        <input type="password" id="pinInput" maxlength="8" inputmode="numeric" placeholder="••••" class="w-full text-center tracking-[0.5em] text-xl font-bold rounded-xl border border-goldAccent px-4 py-3 focus:outline-none focus:ring-2 focus:ring-emeraldDeep" onkeydown="if(event.key==='Enter') verifyPin()" />
+        <p id="pinError" class="hidden text-xs text-rose-600 font-medium text-center mt-1.5">PIN tidak sesuai. Silakan coba lagi.</p>
+      </div>
+      <div class="flex gap-2">
+        <button onclick="closeModal('authModal')" class="flex-1 py-2.5 rounded-xl border border-gray-300 text-xs font-semibold text-inkMuted hover:bg-gray-50 cursor-pointer">Batal</button>
+        <button onclick="verifyPin()" class="flex-1 py-2.5 rounded-xl bg-emeraldDeep text-white text-xs font-bold hover:bg-emeraldMid cursor-pointer">Masuk</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL KELOLA SANTRI -->
+  <div id="studentModal" class="fixed inset-0 bg-black/50 backdrop-blur-xs hidden items-center justify-center p-4 z-50">
+    <div class="bg-white islamic-border rounded-2xl max-w-md w-full p-6 space-y-4">
+      <div class="flex items-center justify-between border-b border-goldAccent/25 pb-3">
+        <h3 class="font-serif text-2xl font-bold text-emeraldDeep">Daftar Santri</h3>
+        <button onclick="closeModal('studentModal')" class="text-inkMuted hover:text-emeraldDeep text-lg font-bold cursor-pointer">✕</button>
+      </div>
+
+      <form onsubmit="addStudent(event)" class="space-y-3 bg-parchment/70 p-3.5 rounded-xl border border-goldAccent/30">
+        <p class="text-xs font-bold text-emeraldDeep">Tambah Santri Baru</p>
+        <input type="text" id="newStudentName" required placeholder="Nama Lengkap Santri" class="w-full rounded-lg border border-goldAccent/50 bg-white px-3 py-2 text-sm" />
+        <div class="grid grid-cols-2 gap-2">
+          <select id="newStudentProgram" class="rounded-lg border border-goldAccent/50 bg-white px-2.5 py-2 text-xs font-semibold text-emeraldDeep">
+            <option value="Tahfidz Qur'an">Tahfidz Qur'an</option>
+            <option value="Binnadhor Qur'an">Binnadhor Qur'an</option>
+            <option value="Binnadhor Jilid">Binnadhor Jilid</option>
+            <option value="Tahfidz & Kitab">Tahfidz &amp; Kitab</option>
+          </select>
+          <input type="text" id="newStudentParentWa" placeholder="No. WA Ortu (628...)" class="rounded-lg border border-goldAccent/50 bg-white px-3 py-2 text-xs" />
+        </div>
+        <button type="submit" class="w-full py-2 rounded-lg bg-emeraldDeep text-white text-xs font-bold hover:bg-emeraldMid cursor-pointer">+ Tambahkan Santri</button>
+      </form>
+
+      <div class="max-h-56 overflow-y-auto divide-y divide-gray-100" id="studentManageList"></div>
+    </div>
+  </div>
+
+  <!-- MODAL PENGATURAN LEMBAGA & PIN -->
+  <div id="settingsModal" class="fixed inset-0 bg-black/50 backdrop-blur-xs hidden items-center justify-center p-4 z-50">
+    <div class="bg-white islamic-border rounded-2xl max-w-md w-full p-6 space-y-4">
+      <div class="flex items-center justify-between border-b border-goldAccent/25 pb-3">
+        <h3 class="font-serif text-2xl font-bold text-emeraldDeep">Pengaturan Lembaga</h3>
+        <button onclick="closeModal('settingsModal')" class="text-inkMuted hover:text-emeraldDeep text-lg font-bold cursor-pointer">✕</button>
+      </div>
+      <div class="space-y-3">
+        <div>
+          <label class="block text-xs font-semibold text-emeraldDeep mb-1">Nama Lembaga &amp; Alamat</label>
+          <input type="text" id="setInstitution" class="w-full rounded-xl border border-goldAccent/50 px-3 py-2 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-emeraldDeep mb-1">Nama Ustadz / Pembimbing</label>
+          <input type="text" id="setTeacherName" class="w-full rounded-xl border border-goldAccent/50 px-3 py-2 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-emeraldDeep mb-1">Unggah Logo Madrasah (Opsional)</label>
+          <input type="file" id="setLogoFile" accept="image/*" onchange="handleLogoUpload(event)" class="w-full text-xs text-inkMuted file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-emeraldDeep file:text-white cursor-pointer" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-emeraldDeep mb-1">Ubah PIN Ustadz</label>
+          <input type="text" id="setPin" maxlength="8" inputmode="numeric" class="w-full rounded-xl border border-goldAccent/50 px-3 py-2 text-sm font-bold" />
+        </div>
+      </div>
+      <div class="flex gap-2 pt-2">
+        <button onclick="closeModal('settingsModal')" class="flex-1 py-2.5 rounded-xl border border-gray-300 text-xs font-semibold text-inkMuted cursor-pointer">Batal</button>
+        <button onclick="saveSettings()" class="flex-1 py-2.5 rounded-xl bg-emeraldDeep text-white text-xs font-bold hover:bg-emeraldMid cursor-pointer">Simpan Pengaturan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFIKASI -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 bg-emeraldDeep text-white px-4 py-2.5 rounded-full text-xs font-semibold shadow-xl border border-goldAccent opacity-0 pointer-events-none transition-opacity duration-300 z-50"></div>
+
+  <script>
+    // =========================================================================
+    // DATA REFERENSI 114 SURAT AL-QUR'AN
+    // =========================================================================
+    const SURAHS = [
+      "1. Al-Fatihah (الفاتحة)", "2. Al-Baqarah (البقرة)", "3. Ali 'Imran (آل عمران)", "4. An-Nisa' (النساء)",
+      "5. Al-Ma'idah (المائدة)", "6. Al-An'am (الأنعام)", "7. Al-A'raf (الأعراف)", "8. Al-Anfal (الأنفال)",
+      "9. At-Taubah (التوبة)", "10. Yunus (يونس)", "11. Hud (هود)", "12. Yusuf (يوسف)",
+      "13. Ar-Ra'd (الرعد)", "14. Ibrahim (إبراهيم)", "15. Al-Hijr (الحجر)", "16. An-Nahl (النحل)",
+      "17. Al-Isra' (الإسراء)", "18. Al-Kahf (الكهف)", "19. Maryam (مريم)", "20. Taha (طه)",
+      "21. Al-Anbiya' (الأنبياء)", "22. Al-Hajj (الحج)", "23. Al-Mu'minun (المؤمنون)", "24. An-Nur (النور)",
+      "25. Al-Furqan (الفرقان)", "26. Asy-Syu'ara' (الشعراء)", "27. An-Naml (النمل)", "28. Al-Qasas (القصص)",
+      "29. Al-'Ankabut (العنكبوت)", "30. Ar-Rum (الروم)", "31. Luqman (لقمان)", "32. As-Sajdah (السجدة)",
+      "33. Al-Ahzab (الأحزاب)", "34. Saba' (سبأ)", "35. Fatir (فاطر)", "36. Yasin (يس)",
+      "37. As-Saffat (الصافات)", "38. Sad (ص)", "39. Az-Zumar (الزمر)", "40. Ghafir (غافر)",
+      "41. Fussilat (فصلت)", "42. Asy-Syura (الشورى)", "43. Az-Zukhruf (الزخرف)", "44. Ad-Dukhan (الدخان)",
+      "45. Al-Jasiyah (الجاثية)", "46. Al-Ahqaf (الأحقاف)", "47. Muhammad (محمد)", "48. Al-Fath (الفتح)",
+      "49. Al-Hujurat (الحجرات)", "50. Qaf (ق)", "51. Az-Zariyat (الذاريات)", "52. At-Tur (الطور)",
+      "53. An-Najm (النجم)", "54. Al-Qamar (القمر)", "55. Ar-Rahman (الرحمن)", "56. Al-Waqi'ah (الواقعة)",
+      "57. Al-Hadid (الحديد)", "58. Al-Mujadilah (المجادلة)", "59. Al-Hasyr (الحشر)", "60. Al-Mumtahanah (الممتحنة)",
+      "61. As-Saff (الصف)", "62. Al-Jumu'ah (الجمعة)", "63. Al-Munafiqun (المنافقون)", "64. At-Tagabun (التغابن)",
+      "65. At-Talaq (الطلاق)", "66. At-Tahrim (التحريم)", "67. Al-Mulk (الملك)", "68. Al-Qalam (القلم)",
+      "69. Al-Haqqah (الحاقة)", "70. Al-Ma'arij (المعارج)", "71. Nuh (نوح)", "72. Al-Jinn (الجن)",
+      "73. Al-Muzzammil (المزمل)", "74. Al-Muddassir (المدثر)", "75. Al-Qiyamah (القيامة)", "76. Al-Insan (الإنسان)",
+      "77. Al-Mursalat (المرسلات)", "78. An-Naba' (النبأ)", "79. An-Nazi'at (النازعات)", "80. 'Abasa (عبس)",
+      "81. At-Takwir (التكوير)", "82. Al-Infitar (الانفطار)", "83. Al-Mutaffifin (المطففين)", "84. Al-Insyiqaq (الانشقاق)",
+      "85. Al-Buruj (البروج)", "86. At-Tariq (الطارق)", "87. Al-A'la (الأعلى)", "88. Al-Ghasyiyah (الغاشية)",
+      "89. Al-Fajr (الفجر)", "90. Al-Balad (البلد)", "91. Asy-Syams (الشمس)", "92. Al-Lail (الليل)",
+      "93. Ad-Duha (الضحى)", "94. Asy-Syarh (الشرح)", "95. At-Tin (التين)", "96. Al-'Alaq (العلق)",
+      "97. Al-Qadr (القدر)", "98. Al-Bayyinah (البينة)", "99. Az-Zalzalah (الزلزلة)", "100. Al-'Adiyat (العاديات)",
+      "101. Al-Qari'ah (القارعة)", "102. At-Takasur (التكاثر)", "103. Al-'Asr (العصر)", "104. Al-Humazah (الهمزة)",
+      "105. Al-Fil (الفيل)", "106. Quraisy (قريش)", "107. Al-Ma'un (الماعون)", "108. Al-Kausar (الكوثر)",
+      "109. Al-Kafirun (الكافرون)", "110. An-Nasr (النصر)", "111. Al-Lahab (المسد)", "112. Al-Ikhlas (الإخلاص)",
+      "113. Al-Falaq (الفلق)", "114. An-Nas (الناس)"
+    ];
+
+    // =========================================================================
+    // STATE & PENYIMPANAN DATA
+    // =========================================================================
+    const STORAGE_KEY = 'sambung_rasa_baitur_rohim_v2';
+    let isTeacherMode = false;
+    let isSharedParentView = false; // True jika dibuka dari tautan khusus wali murid
+
+    const defaultState = {
+      settings: {
+        institution: 'Madrasah Diniyah "Baitur Rohim" • Canggu, Jetis, Mojokerto',
+        teacherName: 'Ustadz Eky Akbar',
+        pin: '1234',
+        logoDataUrl: ''
+      },
+      activeStudentId: 's1',
+      students: [
+        { id: 's1', name: 'Ahmad Fauzan', program: 'Tahfidz & Kitab', parentWa: '' },
+        { id: 's2', name: 'Aisyah Putri', program: 'Binnadhor Jilid', parentWa: '' }
+      ],
+      entries: [
+        {
+          id: 'e1',
+          studentId: 's1',
+          date: getCurrentMonthDate(2),
+          category: 'tahfidz',
+          primaryText: 'النبأ 1 - 10',
+          primaryGrade: 'L',
+          ayatCount: 10,
+          secondaryText: 'النازعات 1 - 15',
+          secondaryGrade: 'CL',
+          note: 'Lancar, perhatikan panjang mad.',
+          teacherSigned: true,
+          parentSigned: true
+        },
+        {
+          id: 'e2',
+          studentId: 's1',
+          date: getCurrentMonthDate(5),
+          category: 'kitab',
+          primaryText: 'Kitab Safinatun Najah',
+          primaryGrade: 'L',
+          ayatCount: 0,
+          secondaryText: 'Bab Rukun Wudhu & Hal yang Membatalkan',
+          secondaryGrade: 'L',
+          note: 'Ananda aktif menyimak dan mencatat makna gandul.',
+          teacherSigned: true,
+          parentSigned: false
+        },
+        {
+          id: 'e3',
+          studentId: 's2',
+          date: getCurrentMonthDate(3),
+          category: 'binnadhor_jilid',
+          primaryText: 'Jilid 3 • Hal. 14–15',
+          primaryGrade: 'L',
+          ayatCount: 0,
+          secondaryText: 'Hafalan Doa Masuk Masjid',
+          secondaryGrade: 'L',
+          note: 'Bacaan tartil tidak tergesa-gesa.',
+          teacherSigned: true,
+          parentSigned: false
+        }
+      ]
+    };
+
+    let appState = loadState();
+
+    function getCurrentMonthDate(dayNum) {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, '0');
+      const d = String(Math.min(dayNum, 28)).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    function getTodayISO() {
+      const now = new Date();
+      const offset = now.getTimezoneOffset() * 60000;
+      return new Date(now - offset).toISOString().split('T')[0];
+    }
+
+    // Encode / Decode UTF-8 Safe Base64 untuk tautan wali murid
+    function encodePayload(obj) {
+      const json = JSON.stringify(obj);
+      const bytes = new TextEncoder().encode(json);
+      let bin = '';
+      bytes.forEach(b => bin += String.fromCharCode(b));
+      return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    }
+
+    function decodePayload(str) {
+      let b64 = str.replace(/-/g, '+').replace(/_/g, '/');
+      while (b64.length % 4) b64 += '=';
+      const bin = atob(b64);
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      return JSON.parse(new TextDecoder().decode(bytes));
+    }
+
+    function loadState() {
+      // Cek apakah dibuka dari tautan khusus wali murid (#santri=...)
+      const hash = window.location.hash || '';
+      if (hash.startsWith('#santri=')) {
+        try {
+          const payload = decodePayload(hash.replace('#santri=', ''));
+          if (payload && payload.student) {
+            isSharedParentView = true;
+            // Gabungkan tanda paraf lokal orang tua jika pernah diparaf di HP ini
+            const localParafs = JSON.parse(localStorage.getItem('sambung_rasa_parent_parafs') || '{}');
+            const mergedEntries = (payload.entries || []).map(item => ({
+              ...item,
+              parentSigned: Boolean(item.parentSigned || localParafs[item.id])
+            }));
+            return {
+              settings: {
+                institution: payload.institution || defaultState.settings.institution,
+                teacherName: payload.teacherName || defaultState.settings.teacherName,
+                pin: defaultState.settings.pin,
+                logoDataUrl: payload.logoDataUrl || ''
+              },
+              activeStudentId: payload.student.id,
+              students: [payload.student],
+              entries: mergedEntries
+            };
+          }
+        } catch (e) {
+          console.error('Gagal membaca tautan santri:', e);
+        }
+      }
+
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        try {
+          return JSON.parse(saved);
+        } catch (e) {}
+      }
+      return JSON.parse(JSON.stringify(defaultState));
+    }
+
+    function saveState() {
+      if (!isSharedParentView) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      }
+    }
+
+    // =========================================================================
+    // INISIALISASI UI
+    // =========================================================================
+    function init() {
+      // Isi dropdown surat bantu
+      const selT = document.getElementById('helperSurahTambahan');
+      const selM = document.getElementById('helperSurahMurojaah');
+      SURAHS.forEach(s => {
+        selT.add(new Option(s, s));
+        selM.add(new Option(s, s));
+      });
+
+      // Set filter bulan ke bulan saat ini & tanggal form ke hari ini
+      const today = getTodayISO();
+      document.getElementById('monthFilter').value = today.slice(0, 7);
+      document.getElementById('entryDate').value = today;
+
+      setEntryCategory('tahfidz');
+      updateModeUI();
+      renderAll();
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('opacity-0');
+      setTimeout(() => t.classList.add('opacity-0'), 3000);
+    }
+
+    // =========================================================================
+    // PENGATURAN MODE USTADZ VS WALI MURID
+    // =========================================================================
+    function handleTeacherAuth() {
+      if (isTeacherMode) {
+        isTeacherMode = false;
+        updateModeUI();
+        renderAll();
+        showToast('Beralih ke Mode Wali Murid');
+        return;
+      }
+      if (isSharedParentView) {
+        showToast('Tautan ini khusus ruang pantau Wali Murid.');
+        return;
+      }
+      document.getElementById('pinInput').value = '';
+      document.getElementById('pinError').classList.add('hidden');
+      openModal('authModal');
+      setTimeout(() => document.getElementById('pinInput').focus(), 100);
+    }
+
+    function verifyPin() {
+      const val = document.getElementById('pinInput').value.trim();
+      const validPin = appState.settings.pin || '1234';
+      if (val === validPin) {
+        isTeacherMode = true;
+        closeModal('authModal');
+        updateModeUI();
+        renderAll();
+        showToast('Selamat datang, Ustadz!');
+      } else {
+        document.getElementById('pinError').classList.remove('hidden');
+      }
+    }
+
+    function updateModeUI() {
+      const badge = document.getElementById('modeBadge');
+      const btnToggle = document.getElementById('btnToggleTeacher');
+      const btnSettings = document.getElementById('btnSettings');
+      const parentBanner = document.getElementById('parentWelcomeBanner');
+      const teacherStudentWrap = document.getElementById('teacherStudentSelectWrap');
+      const parentStudentWrap = document.getElementById('parentStudentNameWrap');
+      const btnShare = document.getElementById('btnShareParentLink');
+      const teacherForm = document.getElementById('teacherEntrySection');
+      const btnCopyRecap = document.getElementById('btnCopyWaRecap');
+      const thActions = document.getElementById('thTeacherActions');
+
+      if (isTeacherMode) {
+        badge.innerHTML = '<span class="w-2 h-2 rounded-full bg-emerald-400"></span> Mode Ustadz';
+        btnToggle.textContent = 'Keluar Mode Ustadz';
+        btnToggle.className = 'px-3.5 py-2 rounded-xl text-xs font-semibold bg-parchment/15 text-white hover:bg-parchment/25 border border-parchment/30 transition cursor-pointer';
+        btnSettings.classList.remove('hidden');
+        parentBanner.classList.add('hidden');
+        teacherStudentWrap.classList.remove('hidden');
+        parentStudentWrap.classList.add('hidden');
+        btnShare.classList.remove('hidden');
+        teacherForm.classList.remove('hidden');
+        btnCopyRecap.classList.remove('hidden');
+        thActions.classList.remove('hidden');
+      } else {
+        badge.innerHTML = '<span class="w-2 h-2 rounded-full bg-amber-300"></span> Mode Wali Murid';
+        if (isSharedParentView) {
+          btnToggle.classList.add('hidden');
+        } else {
+          btnToggle.classList.remove('hidden');
+          btnToggle.textContent = 'Masuk Mode Ustadz';
+          btnToggle.className = 'px-3.5 py-2 rounded-xl text-xs font-semibold bg-goldAccent text-emeraldDeep hover:bg-amber-400 transition shadow-sm cursor-pointer';
+        }
+        btnSettings.classList.add('hidden');
+        parentBanner.classList.remove('hidden');
+        teacherStudentWrap.classList.add('hidden');
+        parentStudentWrap.classList.remove('hidden');
+        btnShare.classList.add('hidden');
+        teacherForm.classList.add('hidden');
+        btnCopyRecap.classList.add('hidden');
+        thActions.classList.add('hidden');
+      }
+    }
+
+    // =========================================================================
+    // KATEGORI INPUT MENGAJI (TAHFIDZ, BINNADHOR QUR'AN, BINNADHOR JILID, KITAB)
+    // =========================================================================
+    function setEntryCategory(cat) {
+      document.getElementById('entryCategory').value = cat;
+
+      // Update gaya tombol kategori
+      document.querySelectorAll('.cat-btn').forEach(btn => {
+        if (btn.dataset.cat === cat) {
+          btn.className = 'cat-btn px-3 py-2 rounded-xl border-2 border-emeraldDeep bg-emeraldDeep text-white text-xs font-bold transition text-center cursor-pointer shadow-xs';
+        } else {
+          btn.className = 'cat-btn px-3 py-2 rounded-xl border border-goldAccent/50 bg-parchment/50 text-emeraldDeep hover:bg-parchmentDark text-xs font-semibold transition text-center cursor-pointer';
+        }
+      });
+
+      const fQuran = document.getElementById('fieldsQuran');
+      const fJilid = document.getElementById('fieldsJilid');
+      const fKitab = document.getElementById('fieldsKitab');
+
+      fQuran.classList.add('hidden');
+      fJilid.classList.add('hidden');
+      fKitab.classList.add('hidden');
+
+      if (cat === 'tahfidz' || cat === 'binnadhor_quran') {
+        fQuran.classList.remove('hidden');
+        if (cat === 'tahfidz') {
+          document.getElementById('quranModeHint').textContent = "Tahfidz Al-Qur'an — Hafalan Baru & Muroja'ah";
+          document.getElementById('lblQuranTambahan').textContent = '1. Tambahan (Hafalan Baru)';
+          document.getElementById('lblQuranMurojaah').textContent = "2. Muroja'ah (Hafalan Lama)";
+        } else {
+          document.getElementById('quranModeHint').textContent = "Binnadhor Al-Qur'an — Bacaan Baru & Muroja'ah";
+          document.getElementById('lblQuranTambahan').textContent = '1. Tambahan Bacaan Al-Qur\'an';
+          document.getElementById('lblQuranMurojaah').textContent = "2. Muroja'ah Bacaan Al-Qur'an";
+        }
+      } else if (cat === 'binnadhor_jilid') {
+        fJilid.classList.remove('hidden');
+      } else if (cat === 'kitab') {
+        fKitab.classList.remove('hidden');
+      }
+    }
+
+    function applySurahHelper(target) {
+      const sel = document.getElementById(target === 'tambahan' ? 'helperSurahTambahan' : 'helperSurahMurojaah').value;
+      const ayat = document.getElementById(target === 'tambahan' ? 'helperAyatTambahan' : 'helperAyatMurojaah').value.trim();
+      const dest = document.getElementById(target === 'tambahan' ? 'inputQuranTambahan' : 'inputQuranMurojaah');
+      if (!sel) return;
+      // Ambil nama arab di dalam kurung jika ada, atau nama surat
+      const matchArab = sel.match(/\(([^)]+)\)/);
+      const surahLabel = matchArab ? matchArab[1] : sel.replace(/^\d+\.\s*/, '');
+      dest.value = ayat ? `${surahLabel} ${ayat}` : surahLabel;
+
+      // Hitung estimasi jumlah ayat otomatis jika format "awal-akhir"
+      if (target === 'tambahan' && ayat.includes('-')) {
+        const parts = ayat.split('-').map(n => parseInt(n.trim(), 10));
+        if (!isNaN(parts[0]) && !isNaN(parts[1]) && parts[1] >= parts[0]) {
+          document.getElementById('inputQuranAyatCount').value = (parts[1] - parts[0]) + 1;
+        }
+      }
+    }
+
+    // =========================================================================
+    // SIMPAN, EDIT, HAPUS CATATAN MENGAJI
+    // =========================================================================
+    function saveEntry(e) {
+      e.preventDefault();
+      if (!isTeacherMode) return;
+
+      const studentId = appState.activeStudentId;
+      if (!studentId) {
+        showToast('Tambahkan santri terlebih dahulu.');
+        return;
+      }
+
+      const editId = document.getElementById('editEntryId').value;
+      const date = document.getElementById('entryDate').value;
+      const category = document.getElementById('entryCategory').value;
+      const note = document.getElementById('entryNote').value.trim();
+
+      let primaryText = '';
+      let primaryGrade = '-';
+      let ayatCount = 0;
+      let secondaryText = '';
+      let secondaryGrade = '-';
+
+      if (category === 'tahfidz' || category === 'binnadhor_quran') {
+        primaryText = document.getElementById('inputQuranTambahan').value.trim() || '—';
+        primaryGrade = document.getElementById('inputQuranNilaiTambahan').value;
+        ayatCount = parseInt(document.getElementById('inputQuranAyatCount').value, 10) || 0;
+        secondaryText = document.getElementById('inputQuranMurojaah').value.trim() || '—';
+        secondaryGrade = document.getElementById('inputQuranNilaiMurojaah').value;
+      } else if (category === 'binnadhor_jilid') {
+        const jilid = document.getElementById('inputJilidLevel').value.trim();
+        const hal = document.getElementById('inputJilidHalaman').value.trim();
+        primaryText = [jilid, hal].filter(Boolean).join(' • ') || 'Binnadhor Jilid';
+        primaryGrade = document.getElementById('inputJilidNilaiBacaan').value;
+        secondaryText = document.getElementById('inputJilidHafalan').value.trim() || '—';
+        secondaryGrade = document.getElementById('inputJilidNilaiHafalan').value;
+      } else if (category === 'kitab') {
+        const judul = document.getElementById('inputKitabJudul').value.trim();
+        const materi = document.getElementById('inputKitabMateri').value.trim();
+        if (!judul && !materi) {
+          showToast('Isi judul kitab atau materi yang dibahas.');
+          return;
+        }
+        primaryText = judul ? `Kitab ${judul}` : 'Ngaji Kitab';
+        primaryGrade = document.getElementById('inputKitabNilai').value;
+        secondaryText = materi || '—';
+        secondaryGrade = '-';
+      }
+
+      if (editId) {
+        const idx = appState.entries.findIndex(x => x.id === editId);
+        if (idx !== -1) {
+          appState.entries[idx] = {
+            ...appState.entries[idx],
+            date,
+            category,
+            primaryText,
+            primaryGrade,
+            ayatCount,
+            secondaryText,
+            secondaryGrade,
+            note
+          };
+          showToast('Catatan mengaji diperbarui');
+        }
+      } else {
+        appState.entries.push({
+          id: 'e_' + Date.now(),
+          studentId,
+          date,
+          category,
+          primaryText,
+          primaryGrade,
+          ayatCount,
+          secondaryText,
+          secondaryGrade,
+          note,
+          teacherSigned: true,
+          parentSigned: false
+        });
+        showToast('Catatan mengaji tersimpan');
+      }
+
+      saveState();
+      resetEntryForm();
+      renderAll();
+    }
+
+    function editEntry(id) {
+      if (!isTeacherMode) return;
+      const item = appState.entries.find(x => x.id === id);
+      if (!item) return;
+
+      document.getElementById('editEntryId').value = item.id;
+      document.getElementById('entryDate').value = item.date;
+      document.getElementById('entryNote').value = item.note || '';
+      setEntryCategory(item.category || 'tahfidz');
+
+      if (item.category === 'tahfidz' || item.category === 'binnadhor_quran') {
+        document.getElementById('inputQuranTambahan').value = item.primaryText === '—' ? '' : item.primaryText;
+        document.getElementById('inputQuranNilaiTambahan').value = item.primaryGrade || 'L';
+        document.getElementById('inputQuranAyatCount').value = item.ayatCount || 0;
+        document.getElementById('inputQuranMurojaah').value = item.secondaryText === '—' ? '' : item.secondaryText;
+        document.getElementById('inputQuranNilaiMurojaah').value = item.secondaryGrade || 'L';
+      } else if (item.category === 'binnadhor_jilid') {
+        const parts = (item.primaryText || '').split('•').map(s => s.trim());
+        document.getElementById('inputJilidLevel').value = parts[0] || '';
+        document.getElementById('inputJilidHalaman').value = parts[1] || '';
+        document.getElementById('inputJilidNilaiBacaan').value = item.primaryGrade || 'L';
+        document.getElementById('inputJilidHafalan').value = item.secondaryText === '—' ? '' : item.secondaryText;
+        document.getElementById('inputJilidNilaiHafalan').value = item.secondaryGrade || 'L';
+      } else if (item.category === 'kitab') {
+        document.getElementById('inputKitabJudul').value = (item.primaryText || '').replace(/^Kitab\s+/i, '');
+        document.getElementById('inputKitabMateri').value = item.secondaryText === '—' ? '' : item.secondaryText;
+        document.getElementById('inputKitabNilai').value = item.primaryGrade || 'L';
+      }
+
+      document.getElementById('btnSubmitEntry').textContent = 'Perbarui Catatan';
+      document.getElementById('teacherEntrySection').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function deleteEntry(id) {
+      if (!isTeacherMode) return;
+      if (!confirm('Hapus baris catatan mengaji ini?')) return;
+      appState.entries = appState.entries.filter(x => x.id !== id);
+      saveState();
+      renderAll();
+      showToast('Catatan dihapus');
+    }
+
+    function resetEntryForm() {
+      document.getElementById('editEntryId').value = '';
+      document.getElementById('entryDate').value = getTodayISO();
+      document.getElementById('entryNote').value = '';
+
+      document.getElementById('helperSurahTambahan').value = '';
+      document.getElementById('helperAyatTambahan').value = '';
+      document.getElementById('inputQuranTambahan').value = '';
+      document.getElementById('inputQuranAyatCount').value = '0';
+      document.getElementById('inputQuranNilaiTambahan').value = 'L';
+
+      document.getElementById('helperSurahMurojaah').value = '';
+      document.getElementById('helperAyatMurojaah').value = '';
+      document.getElementById('inputQuranMurojaah').value = '';
+      document.getElementById('inputQuranNilaiMurojaah').value = 'L';
+
+      document.getElementById('inputJilidLevel').value = '';
+      document.getElementById('inputJilidHalaman').value = '';
+      document.getElementById('inputJilidNilaiBacaan').value = 'L';
+      document.getElementById('inputJilidHafalan').value = '';
+      document.getElementById('inputJilidNilaiHafalan').value = 'L';
+
+      document.getElementById('inputKitabJudul').value = '';
+      document.getElementById('inputKitabMateri').value = '';
+      document.getElementById('inputKitabNilai').value = 'L';
+
+      document.getElementById('btnSubmitEntry').textContent = 'Simpan Catatan';
+    }
+
+    // =========================================================================
+    // PARAF WALI MURID (BOLEH DIKLIK DI MODE WALI MURID)
+    // =========================================================================
+    function toggleParentParaf(entryId) {
+      const idx = appState.entries.findIndex(x => x.id === entryId);
+      if (idx === -1) return;
+      const newVal = !appState.entries[idx].parentSigned;
+      appState.entries[idx].parentSigned = newVal;
+
+      // Simpan juga di localStorage khusus perangkat wali murid
+      const localParafs = JSON.parse(localStorage.getItem('sambung_rasa_parent_parafs') || '{}');
+      localParafs[entryId] = newVal;
+      localStorage.setItem('sambung_rasa_parent_parafs', JSON.stringify(localParafs));
+
+      saveState();
+      renderAll();
+      showToast(newVal ? 'Paraf Wali Murid dibubuhkan' : 'Paraf Wali Murid dibatalkan');
+    }
+
+    function sendParentParafToTeacher() {
+      const student = getActiveStudent();
+      if (!student) return;
+      const monthVal = document.getElementById('monthFilter').value;
+      const entries = getFilteredEntries();
+      const signedCount = entries.filter(e => e.parentSigned).length;
+
+      const msg = `Assalamu'alaikum ${appState.settings.teacherName}.\nSaya wali murid dari *${student.name}* telah menyimak catatan mengaji Sambung Rasa periode *${formatMonthIndo(monthVal)}* (${signedCount} dari ${entries.length} pertemuan telah kami paraf).\nTerima kasih atas bimbingannya.`;
+      window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
+    }
+
+    // =========================================================================
+    // KELOLA SANTRI & BERBAGI LINK WALI MURID
+    // =========================================================================
+    function getActiveStudent() {
+      return appState.students.find(s => s.id === appState.activeStudentId) || appState.students[0] || null;
+    }
+
+    function onSelectStudent() {
+      appState.activeStudentId = document.getElementById('studentSelect').value;
+      saveState();
+      renderAll();
+    }
+
+    function addStudent(e) {
+      e.preventDefault();
+      const name = document.getElementById('newStudentName').value.trim();
+      const program = document.getElementById('newStudentProgram').value;
+      const parentWa = document.getElementById('newStudentParentWa').value.trim();
+      if (!name) return;
+
+      const newId = 's_' + Date.now();
+      appState.students.push({ id: newId, name, program, parentWa });
+      appState.activeStudentId = newId;
+      saveState();
+
+      document.getElementById('newStudentName').value = '';
+      document.getElementById('newStudentParentWa').value = '';
+      renderStudentManageList();
+      renderAll();
+      showToast(`Santri ${name} ditambahkan`);
+    }
+
+    function removeStudent(id) {
+      if (appState.students.length <= 1) {
+        showToast('Minimal harus ada 1 santri.');
+        return;
+      }
+      if (!confirm('Hapus santri ini beserta seluruh catatan mengajinya?')) return;
+      appState.students = appState.students.filter(s => s.id !== id);
+      appState.entries = appState.entries.filter(e => e.studentId !== id);
+      if (appState.activeStudentId === id) {
+        appState.activeStudentId = appState.students[0].id;
+      }
+      saveState();
+      renderStudentManageList();
+      renderAll();
+      showToast('Data santri dihapus');
+    }
+
+    function shareParentLink() {
+      if (!isTeacherMode) return;
+      const student = getActiveStudent();
+      if (!student) return;
+
+      // Ambil semua catatan milik santri ini saja (privasi santri lain terjaga)
+      const studentEntries = appState.entries.filter(e => e.studentId === student.id);
+      const payload = {
+        institution: appState.settings.institution,
+        teacherName: appState.settings.teacherName,
+        student: student,
+        entries: studentEntries
+      };
+
+      const baseUrl = window.location.href.split('#')[0];
+      const shareUrl = `${baseUrl}#santri=${encodePayload(payload)}`;
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(shareUrl).catch(() => {});
+      }
+
+      const waText = `Assalamu'alaikum Warahmatullahi Wabarakatuh.\nBerikut tautan *Sambung Rasa* untuk memantau perkembangan mengaji ananda *${student.name}* di ${appState.settings.institution}:\n\n${shareUrl}\n\nSilakan dibuka untuk menyimak capaian mengaji ananda dan membubuhkan paraf wali murid. Terima kasih.`;
+
+      const cleanPhone = (student.parentWa || '').replace(/\D/g, '');
+      const waUrl = cleanPhone ? `https://wa.me/${cleanPhone}?text=${encodeURIComponent(waText)}` : `https://wa.me/?text=${encodeURIComponent(waText)}`;
+      showToast('Link khusus santri disalin! Membuka WhatsApp...');
+      window.open(waUrl, '_blank');
+    }
+
+    function copyWhatsappRecap() {
+      if (!isTeacherMode) return;
+      const student = getActiveStudent();
+      if (!student) return;
+      const monthVal = document.getElementById('monthFilter').value;
+      const entries = getFilteredEntries();
+      const totalAyat = entries.reduce((acc, e) => acc + (Number(e.ayatCount) || 0), 0);
+
+      let lines = [
+        `*SAMBUNG RASA — ${appState.settings.institution}*`,
+        `Santri: *${student.name}* (${student.program})`,
+        `Periode: ${formatMonthIndo(monthVal)}`,
+        `Total Tambahan: *${totalAyat} Ayat* | Keaktifan: *${entries.length} Hari*`,
+        `--------------------------------`
+      ];
+
+      entries.forEach(e => {
+        const tgl = formatShortDate(e.date);
+        lines.push(`• ${tgl}: ${e.primaryText} (${e.primaryGrade}) | ${e.secondaryText}`);
+      });
+
+      const text = lines.join('\n');
+      navigator.clipboard.writeText(text).then(() => {
+        showToast('Rekap berhasil disalin ke clipboard');
+      });
+    }
+
+    // =========================================================================
+    // PENGATURAN LEMBAGA & LOGO
+    // =========================================================================
+    function openSettingsModal() {
+      document.getElementById('setInstitution').value = appState.settings.institution;
+      document.getElementById('setTeacherName').value = appState.settings.teacherName;
+      document.getElementById('setPin').value = appState.settings.pin;
+      openModal('settingsModal');
+    }
+
+    function handleLogoUpload(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(ev) {
+        appState.settings.logoDataUrl = ev.target.result;
+        applyLogoDisplay();
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function applyLogoDisplay() {
+      const img = document.getElementById('schoolLogoImg');
+      const svg = document.getElementById('defaultLogoSvg');
+      if (appState.settings.logoDataUrl) {
+        img.src = appState.settings.logoDataUrl;
+        img.classList.remove('hidden');
+        svg.classList.add('hidden');
+      } else {
+        img.classList.add('hidden');
+        svg.classList.remove('hidden');
+      }
+    }
+
+    function saveSettings() {
+      appState.settings.institution = document.getElementById('setInstitution').value.trim() || defaultState.settings.institution;
+      appState.settings.teacherName = document.getElementById('setTeacherName').value.trim() || defaultState.settings.teacherName;
+      const newPin = document.getElementById('setPin').value.trim();
+      if (newPin.length >= 4) {
+        appState.settings.pin = newPin;
+      }
+      saveState();
+      closeModal('settingsModal');
+      renderAll();
+      showToast('Pengaturan disimpan');
+    }
+
+    // =========================================================================
+    // RENDERING TABEL & REKAP
+    // =========================================================================
+    function getFilteredEntries() {
+      const student = getActiveStudent();
+      if (!student) return [];
+      const monthVal = document.getElementById('monthFilter').value;
+      return appState.entries
+        .filter(e => e.studentId === student.id && (!monthVal || e.date.startsWith(monthVal)))
+        .sort((a, b) => a.date.localeCompare(b.date));
+    }
+
+    function renderAll() {
+      document.getElementById('institutionDisplay').textContent = appState.settings.institution;
+      document.getElementById('teacherNameDisplay').textContent = appState.settings.teacherName;
+      applyLogoDisplay();
+
+      // Render dropdown santri (Mode Ustadz) & info santri (Mode Wali Murid)
+      const sel = document.getElementById('studentSelect');
+      sel.innerHTML = '';
+      appState.students.forEach(s => {
+        sel.add(new Option(`${s.name} (${s.program})`, s.id));
+      });
+      const active = getActiveStudent();
+      if (active) {
+        sel.value = active.id;
+        document.getElementById('parentStudentNameText').textContent = active.name;
+        document.getElementById('parentStudentProgramText').textContent = `Program: ${active.program}`;
+      }
+
+      const entries = getFilteredEntries();
+
+      // Hitung rekap bulanan
+      const totalAyat = entries.reduce((sum, item) => sum + (Number(item.ayatCount) || 0), 0);
+      const jilidCount = entries.filter(item => item.category === 'binnadhor_jilid').length;
+      const kitabCount = entries.filter(item => item.category === 'kitab').length;
+
+      document.getElementById('recapTotalAyat').textContent = totalAyat;
+      document.getElementById('recapJilidKitab').textContent = jilidCount + kitabCount;
+      document.getElementById('recapJilidKitabDetail').textContent = `${jilidCount} Jilid • ${kitabCount} Ngaji Kitab`;
+      document.getElementById('recapActiveDays').textContent = entries.length;
+
+      // Render baris tabel
+      const tbody = document.getElementById('journalTableBody');
+      const emptyState = document.getElementById('emptyTableState');
+      tbody.innerHTML = '';
+
+      if (entries.length === 0) {
+        emptyState.classList.remove('hidden');
+        return;
+      }
+      emptyState.classList.add('hidden');
+
+      entries.forEach(item => {
+        const tr = document.createElement('tr');
+        tr.className = 'hover:bg-parchment/60 transition';
+
+        const catBadge = getCategoryBadge(item.category);
+        const primaryHasArabic = /[\u0600-\u06FF]/.test(item.primaryText || '');
+        const secondaryHasArabic = /[\u0600-\u06FF]/.test(item.secondaryText || '');
+
+        tr.innerHTML = `
+          <td class="py-3 px-3.5 border-r border-goldAccent/20 whitespace-nowrap font-semibold text-emeraldDeep align-top">
+            <div>${formatShortDate(item.date)}</div>
+            <div class="mt-1">${catBadge}</div>
+          </td>
+          <td class="py-3 px-3.5 border-r border-goldAccent/20 align-top">
+            <div class="${primaryHasArabic ? 'arabic-text text-lg font-bold text-inkDark' : 'font-semibold text-inkDark'}">${escapeHtml(item.primaryText)}</div>
+            ${item.ayatCount > 0 ? `<span class="inline-block mt-1 text-[11px] font-medium text-emeraldMid bg-emeraldDeep/10 px-2 py-0.5 rounded-md">+${item.ayatCount} ayat</span>` : ''}
+            ${item.note ? `<p class="text-xs text-inkMuted italic mt-1">"${escapeHtml(item.note)}"</p>` : ''}
+          </td>
+          <td class="py-3 px-2.5 border-r border-goldAccent/20 text-center align-top">
+            ${renderGradeBadge(item.primaryGrade)}
+          </td>
+          <td class="py-3 px-3.5 border-r border-goldAccent/20 align-top">
+            <div class="${secondaryHasArabic ? 'arabic-text text-lg font-bold text-inkDark' : 'text-inkDark font-medium'}">${escapeHtml(item.secondaryText)}</div>
+          </td>
+          <td class="py-3 px-2.5 border-r border-goldAccent/20 text-center align-top">
+            ${renderGradeBadge(item.secondaryGrade)}
+          </td>
+          <td class="py-3 px-2.5 border-r border-goldAccent/20 text-center align-top">
+            <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-emeraldDeep/10 text-emeraldDeep text-xs font-bold" title="Sudah diparaf Ustadz">✓</span>
+          </td>
+          <td class="py-3 px-2.5 text-center align-top">
+            <button onclick="toggleParentParaf('${item.id}')" class="px-2.5 py-1 rounded-lg text-xs font-semibold transition cursor-pointer ${
+              item.parentSigned
+                ? 'bg-emeraldDeep text-white shadow-xs'
+                : 'border border-goldAccent text-emeraldDeep hover:bg-goldSoft/40'
+            }">
+              ${item.parentSigned ? '✍️ Terparaf' : 'Paraf Ortu'}
+            </button>
+          </td>
+          ${isTeacherMode ? `
+            <td class="py-3 px-2.5 border-l border-goldAccent/20 text-center align-top whitespace-nowrap">
+              <button onclick="editEntry('${item.id}')" class="text-xs font-semibold text-emeraldDeep hover:underline mr-2 cursor-pointer">Edit</button>
+              <button onclick="deleteEntry('${item.id}')" class="text-xs font-semibold text-rose-600 hover:underline cursor-pointer">Hapus</button>
+            </td>
+          ` : ''}
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function getCategoryBadge(cat) {
+      switch (cat) {
+        case 'binnadhor_quran':
+          return '<span class="inline-block px-2 py-0.5 rounded text-[10px] font-semibold bg-sky-100 text-sky-800">Binnadhor Qur\'an</span>';
+        case 'binnadhor_jilid':
+          return '<span class="inline-block px-2 py-0.5 rounded text-[10px] font-semibold bg-indigo-100 text-indigo-800">Binnadhor Jilid</span>';
+        case 'kitab':
+          return '<span class="inline-block px-2 py-0.5 rounded text-[10px] font-semibold bg-amber-100 text-amber-900">Ngaji Kitab</span>';
+        default:
+          return '<span class="inline-block px-2 py-0.5 rounded text-[10px] font-semibold bg-emerald-100 text-emerald-900">Tahfidz</span>';
+      }
+    }
+
+    function renderGradeBadge(grade) {
+      if (!grade || grade === '-') return '<span class="text-xs text-gray-400">—</span>';
+      if (grade === 'L') return '<span class="inline-block px-2.5 py-0.5 rounded-md text-xs font-bold bg-emerald-100 text-emerald-900">L</span>';
+      if (grade === 'CL') return '<span class="inline-block px-2.5 py-0.5 rounded-md text-xs font-bold bg-amber-100 text-amber-900">CL</span>';
+      if (grade === 'KL') return '<span class="inline-block px-2.5 py-0.5 rounded-md text-xs font-bold bg-rose-100 text-rose-900">KL</span>';
+      return `<span class="text-xs font-bold">${escapeHtml(grade)}</span>`;
+    }
+
+    // =========================================================================
+    // HELPER MODAL & FORMAT TANGGAL
+    // =========================================================================
+    function openModal(id) {
+      const el = document.getElementById(id);
+      el.classList.remove('hidden');
+      el.classList.add('flex');
+    }
+
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      el.classList.add('hidden');
+      el.classList.remove('flex');
+    }
+
+    function openStudentModal() {
+      renderStudentManageList();
+      openModal('studentModal');
+    }
+
+    function renderStudentManageList() {
+      const box = document.getElementById('studentManageList');
+      box.innerHTML = '';
+      appState.students.forEach(s => {
+        const div = document.createElement('div');
+        div.className = 'py-2.5 flex items-center justify-between gap-2';
+        div.innerHTML = `
+          <div>
+            <p class="text-sm font-bold text-emeraldDeep">${escapeHtml(s.name)}</p>
+            <p class="text-xs text-inkMuted">${escapeHtml(s.program)}</p>
+          </div>
+          <button onclick="removeStudent('${s.id}')" class="text-xs font-semibold text-rose-600 hover:underline cursor-pointer">Hapus</button>
+        `;
+        box.appendChild(div);
+      });
+    }
+
+    function formatShortDate(iso) {
+      if (!iso) return '—';
+      const parts = iso.split('-');
+      if (parts.length !== 3) return iso;
+      return `${parseInt(parts[2], 10)}/${parseInt(parts[1], 10)}`;
+    }
+
+    function formatMonthIndo(ym) {
+      if (!ym) return '';
+      const months = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+      const [y, m] = ym.split('-');
+      return `${months[parseInt(m, 10) - 1] || m} ${y}`;
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    // Jalankan aplikasi
+    init();
+  </script>
+</body>
+</html>
